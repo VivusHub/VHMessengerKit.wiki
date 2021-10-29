@@ -24,8 +24,11 @@ class ViewController: MSGMessengerViewController {
                 MSGMessage(id: 1, body: .emoji("🐙💦🔫"), user: tim, sentAt: Date()),
             ],
             [
-                MSGMessage(id: 2, body: .text("Yeah sure, gimme 5"), user: steve, sentAt: Date()),
-                MSGMessage(id: 3, body: .text("Okay ready when you are"), user: steve, sentAt: Date())
+                MSGMessage(id: 2, body: .text("Yeah sure, gimme 5"), user: steve, sentAt: Date(), type: "text", url: nil),
+                MSGMessage(id: id, body: .imageFromUrl(url!), user: user, sentAt: Date(), type: "image", url: url),
+                MSGMessage(id: id, body: .image(img!), user: user, sentAt: Date(), type: "location", url: url),
+                MSGMessage(id: id, body: .image(img!), user: user, sentAt: Date(), type: "video", url: url),
+                MSGMessage(id: id, body: .gifFromUrl(url!), user: user, sentAt: Date(), type: "image", url: url)
             ]
         ]
     }()
@@ -132,22 +135,24 @@ public protocol MSGUser {
 }
 ```
 
-The body is an MSGMessageBody which is an enum. This is because a message can currently be one of four types:
+The body is an MSGMessageBody which is an enum. This is because a message can currently be one of six types:
 
 - text(String)
 - emoji(String)
 - image(UIImage)
 - video(String, UIImage)
+- imageFromUrl(URL)
+- gifFromUrl(URL)
 - custom(Any)
 
-Each of these types is rendered in their own way using separate cells so it's important to select the right case for the message you wish to display.
+Each of these types is rendered in its own way using separate cells so it's important to select the right case for the message you wish to display.
 
 Note: the custom(Any) case is not used by any of the included themes by default. Either register the customOutgoing and customIncoming cells or create your own style that handles this.
 
 Finally, here's how you would construct an MSGMessage.
 
 ```swift
-MSGMessage(id: 1, body: .text("Yeah sure, gimme 5"), user: steve, sentAt: Date())
+MSGMessage(id: 1, body: .text("Yeah sure, gimme 5"), user: steve, sentAt: Date(), type: "text", url: nil)
 ```
 
 MSGDataSource
@@ -159,11 +164,11 @@ You may have noticed the format of our messages array isn't flat.
 lazy var messages: [[MSGMessage]] = {
     return [
         [
-            MSGMessage(id: 1, body: .emoji("🐙💦🔫"), user: tim, sentAt: Date()),
+            MSGMessage(id: 1, body: .emoji("🐙💦🔫"), user: tim, sentAt: Date(), type: "text", url: nil),
         ],
         [
-            MSGMessage(id: 2, body: .text("Yeah sure, gimme 5"), user: steve, sentAt: Date()),
-            MSGMessage(id: 3, body: .text("Okay ready when you are"), user: steve, sentAt: Date())
+            MSGMessage(id: 2, body: .text("Yeah sure, gimme 5"), user: steve, sentAt: Date(), type: "text", url: nil),
+            MSGMessage(id: 3, body: .text("Okay ready when you are"), user: steve, sentAt: Date(), type: "text", url: nil)
         ]
     ]
 }()
@@ -209,7 +214,7 @@ Handling Actions
 It's likely you'll need to override a few methods on MSGMessengerViewController to handle some actions but there is also a delegate (MSGDelegate) with some extra methods you may find helpful.
 
 Override Methods
-There are three methods you may wish to override in in the view controller that is useful for handling new message insertion.
+There are three methods you may wish to override in the view controller that is useful for handling new message insertion.
 
 ```swift
 func inputViewPrimaryActionTriggered(inputView: MSGInputView)
