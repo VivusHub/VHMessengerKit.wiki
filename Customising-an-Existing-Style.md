@@ -1,4 +1,4 @@
-The easiest way to customise MessengerKit is to tweak an existing style to better match your needs/design. All themes in MessengerKit adhere to MSGMessengerStyle which features a number of standard properties, but styles can also choose to add additional properties.
+The easiest way to customise [VHMessengerKit](https://vivushub.com/p/vhmessengerkit) is to tweak an existing style to better match your needs/design. All themes in MessengerKit adhere to MSGMessengerStyle which features a number of standard properties, but styles can also choose to add additional properties.
 
 ```swift
 /// Controls how the `MSGMessengerViewController` should be styled.
